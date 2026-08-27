@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 부산불꽃축제 (Busan Fireworks Festival)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#ffd700',
+                            DEFAULT: '#ff8c00',
+                            dark: '#ff0000',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(15,23,42,1)), url('https://images.unsplash.com/photo-1541484196168-bdc11ee9043f?q=80&w=2074&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ffd700, #ff8c00);
+        }
+
+        /* 탭 전환 애니메이션 */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 깜빡이는 불꽃 효과 */
+        .sparkle {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #ff8c00; }
+            50% { opacity: 0.6; text-shadow: none; }
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex flex-col min-h-screen">
+
+    <header class="relative bg-hero-pattern bg-cover bg-center bg-no-repeat min-h-[60vh] flex items-center justify-center text-center">
+        <!-- 상단 네비게이션바 (투명) -->
+        <nav class="absolute top-0 w-full p-6 flex justify-between items-center z-10 glass-panel border-b-0">
+            <div class="text-2xl font-black tracking-tighter text-white">
+                <i class="fa-solid fa-fire text-brand-light mr-2"></i>BFF 2026
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="text-sm font-medium hover:text-brand-light transition">행사소개</a>
+                <a href="#program" class="text-sm font-medium hover:text-brand-light transition">프로그램</a>
+                <a href="#spots" class="text-sm font-medium hover:text-brand-light transition">명당안내</a>
+            </div>
+        </nav>
+
+        <div class="relative z-10 px-4 max-w-4xl mx-auto mt-16">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand/20 border border-brand/50 text-brand-light text-xs font-bold mb-4 tracking-widest uppercase">
+                The 21st Busan Fireworks Festival
+            </span>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                광안리 하늘을 수놓을<br>
+                <span class="text-gradient sparkle">감동의 빛나는 밤</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light">
+                2026년 11월 7일 (토), 부산의 가을 밤바다가 거대한 캔버스로 변합니다.<br class="hidden md:block">
+                역대급 규모의 연출과 함께 부산불꽃축제의 감동을 느껴보세요.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#info" class="bg-gradient-to-r from-brand-DEFAULT to-brand-dark hover:from-brand-light hover:to-brand-DEFAULT text-white font-bold py-4 px-8 rounded-full transition duration-300 shadow-lg shadow-brand/30">
+                    행사 정보 보기
+                </a>
+            </div>
+        </div>
+        
+        <!-- 하단으로 스크롤 안내 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#info" class="text-gray-400 hover:text-white transition">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-16 max-w-6xl" id="info">
+        
+        <!-- 탭 네비게이션 -->
+        <div class="flex flex-wrap justify-center mb-12 border-b border-gray-700/50">
+            <button class="tab-btn active px-6 py-4 text-lg font-bold border-b-2 border-brand-DEFAULT text-brand-DEFAULT transition-colors" data-target="about">
+                <i class="fa-solid fa-circle-info mr-2"></i>개요
+            </button>
+            <button class="tab-btn px-6 py-4 text-lg font-bold border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition-colors" data-target="program">
+                <i class="fa-solid fa-list mr-2"></i>프로그램
+            </button>
+            <button class="tab-btn px-6 py-4 text-lg font-bold border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition-colors" data-target="spots">
+                <i class="fa-solid fa-camera mr-2"></i>관람 명당
+            </button>
+        </div>
+
+        <!-- 1. 개요 탭 -->
+        <div id="about" class="tab-content active">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-white mb-6">제21회 부산불꽃축제</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        매년 가을, 부산 광안리 해수욕장을 화려하게 장식하는 대한민국 대표 불꽃축제입니다. 2005년 APEC 정상회의 기념으로 시작된 이래, 매년 수백만 명의 관람객이 찾는 세계적인 축제로 자리매김했습니다.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        광안대교를 배경으로 펼쳐지는 초대형 불꽃쇼는 음악, 조명, 레이저가 어우러져 한 편의 거대한 멀티미디어 아트 퍼포먼스를 선사합니다.
+                    </p>
+                    
+                    <div class="glass-panel rounded-2xl p-6 mt-8">
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="bg-gray-800 p-3 rounded-lg mr-4 text-brand-light">
+                                    <i class="fa-regular fa-calendar-check fa-fw text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">일시</p>
+                                    <p class="font-bold text-lg">2026. 11. 7. (토) 19:00</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-gray-800 p-3 rounded-lg mr-4 text-brand-light">
+                                    <i class="fa-solid fa-location-dot fa-fw text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">장소</p>
+                                    <p class="font-bold text-lg">광안리해수욕장, 해운대, 이기대 일원</p>
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        <a href="https://maps.google.com/?cid=18405632102592812795" target="_blank" class="hover:text-brand-light underline transition">광안리해수욕장 지도 보기 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-gray-800 p-3 rounded-lg mr-4 text-brand-light">
+                                    <i class="fa-solid fa-sitemap fa-fw text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">주최/주관</p>
+                                    <p class="font-bold text-lg">부산광역시 / 부산문화관광축제조직위원회</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-brand/20">
+                    <img src="https://images.unsplash.com/photo-1498623116890-37e912163d5d?q=80&w=2070&auto=format&fit=crop" alt="불꽃놀이 풍경" class="w-full h-auto object-cover transform hover:scale-105 transition duration-700">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-6">
+                        <p class="text-white font-medium">광안대교 위로 펼쳐지는 장관 (자료사진)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 프로그램 탭 -->
+        <div id="program" class="tab-content">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">행사 일정 및 프로그램</h2>
+                <p class="text-gray-400">축제 당일 진행되는 주요 프로그램 안내입니다. (세부 일정은 변경될 수 있습니다.)</p>
+            </div>
+
+            <div class="relative">
+                <!-- 타임라인 중앙선 -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gray-700/50 rounded-full"></div>
+
+                <div class="space-y-8">
+                    <!-- 사전 행사 -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 flex justify-end md:pr-12 w-full mb-4 md:mb-0">
+                            <div class="glass-panel p-6 rounded-2xl w-full max-w-md border-l-4 border-l-blue-500 md:border-l-0 md:border-r-4 md:border-r-blue-500 text-left md:text-right">
+                                <h3 class="text-xl font-bold text-white mb-2">사전 행사 (불꽃 스트릿)</h3>
+                                <p class="text-gray-300">시민 참여 프로그램 및 버스킹 공연 등 분위기를 고조시키는 사전 행사</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-4 border-blue-500 text-white font-bold z-10">
+                            14:00
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 w-full pl-20">
+                            <!-- 빈 공간 -->
+                        </div>
+                    </div>
+
+                    <!-- 개막 선언 -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 w-full mb-4 md:mb-0 hidden md:block">
+                            <!-- 빈 공간 -->
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-4 border-brand-DEFAULT text-white font-bold z-10">
+                            19:00
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 w-full pl-20">
+                            <div class="glass-panel p-6 rounded-2xl w-full max-w-md border-l-4 border-l-brand-DEFAULT text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">개막 선언 및 오프닝 불꽃</h3>
+                                <p class="text-gray-300">화려한 축제의 시작을 알리는 공식 행사 및 오프닝 연출</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 메인 불꽃쇼 -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 flex justify-end md:pr-12 w-full mb-4 md:mb-0">
+                            <div class="glass-panel p-6 rounded-2xl w-full max-w-md border-l-4 border-l-brand-light md:border-l-0 md:border-r-4 md:border-r-brand-light text-left md:text-right">
+                                <div class="inline-block px-3 py-1 bg-brand-dark/20 text-brand-light rounded-full text-xs font-bold mb-2">Highlight</div>
+                                <h3 class="text-2xl font-bold text-white mb-2 text-gradient">부산 멀티 불꽃쇼</h3>
+                                <p class="text-gray-300">초대형 불꽃, 광안대교 미디어 파사드, 스토리가 있는 음악이 결합된 메인 공연</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-4 border-brand-light text-white font-bold z-10 shadow-[0_0_15px_rgba(255,215,0,0.5)]">
+                            19:20
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 w-full pl-20 hidden md:block">
+                            <!-- 빈 공간 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 피날레 및 마무리 -->
+                    <div class="relative flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 md:pr-12 w-full mb-4 md:mb-0 hidden md:block">
+                            <!-- 빈 공간 -->
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-4 border-gray-500 text-white font-bold z-10">
+                            20:00
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 w-full pl-20">
+                            <div class="glass-panel p-6 rounded-2xl w-full max-w-md border-l-4 border-l-gray-500 text-left">
+                                <h3 class="text-xl font-bold text-white mb-2">피날레 및 커튼콜</h3>
+                                <p class="text-gray-300">여운을 남기는 마지막 불꽃 연출 및 클로징</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 명당 안내 탭 -->
+        <div id="spots" class="tab-content">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">현지인 추천 뷰 포인트</h2>
+                <p class="text-gray-400">메인 행사장 외에도 불꽃을 감상하기 좋은 숨은 명소들을 소개합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 명당 1: 광안리 -->
+                <div class="glass-panel rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598284534791-6677f59d5fb9?q=80&w=2070&auto=format&fit=crop" alt="광안리 야경" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-70">
+                        <div class="absolute top-4 left-4 bg-brand text-white text-xs font-bold px-3 py-1 rounded-full z-10">메인 행사장</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">광안리해수욕장</h3>
+                        <p class="text-gray-400 text-sm mb-4">가장 가까이서 웅장한 사운드와 불꽃의 진동을 온몸으로 느낄 수 있는 최고의 명당.</p>
+                        <a href="https://maps.google.com/?cid=18405632102592812795" target="_blank" class="inline-flex items-center text-brand-light text-sm hover:underline">
+                            지도에서 보기 <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 명당 2: 황령산 -->
+                <div class="glass-panel rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517409249767-17eb9c2f68bc?q=80&w=1964&auto=format&fit=crop" alt="야경 전망" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-70">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">황령산 봉수대 (전망쉼터)</h3>
+                        <p class="text-gray-400 text-sm mb-4">광안대교는 물론 해운대, 이기대 등 부산 전역에서 터지는 불꽃을 한눈에 파노라마로 조망할 수 있는 곳.</p>
+                        <a href="https://maps.google.com/?cid=9894731693206159625" target="_blank" class="inline-flex items-center text-brand-light text-sm hover:underline">
+                            지도에서 보기 <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 명당 3: 이기대 -->
+                <div class="glass-panel rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                        <div class="w-full h-full bg-slate-700 flex items-center justify-center">
+                            <i class="fa-solid fa-mountain-sun text-4xl text-gray-500"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">이기대 해안산책로</h3>
+                        <p class="text-gray-400 text-sm mb-4">광안대교 측면에서 불꽃을 감상할 수 있으며, 광안리에 비해 상대적으로 여유로운 관람이 가능한 서브 행사장.</p>
+                        <a href="https://maps.google.com/?cid=5226558909894118511" target="_blank" class="inline-flex items-center text-brand-light text-sm hover:underline">
+                            지도에서 보기 <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 명당 4: 해운대/마린시티 -->
+                 <div class="glass-panel rounded-2xl overflow-hidden group">
+                    <div class="h-48 bg-gray-800 relative overflow-hidden">
+                         <img src="https://images.unsplash.com/photo-1582236372551-5ee409f5ccac?q=80&w=1964&auto=format&fit=crop" alt="해운대" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-70">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">마린시티 방파제 & 해운대</h3>
+                        <p class="text-gray-400 text-sm mb-4">마린시티의 화려한 스카이라인 야경과 불꽃이 어우러져 이국적인 풍경을 연출하는 사진 촬영 명소.</p>
+                        <a href="https://maps.google.com/?cid=11052873442128014488" target="_blank" class="inline-flex items-center text-brand-light text-sm hover:underline">
+                            지도에서 보기 <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 관람 팁 -->
+            <div class="mt-10 bg-brand-DEFAULT/10 border border-brand-DEFAULT/30 rounded-2xl p-6 text-sm">
+                <h4 class="text-brand-light font-bold mb-2"><i class="fa-solid fa-lightbulb mr-2"></i>관람 팁</h4>
+                <ul class="list-disc list-inside text-gray-300 space-y-1">
+                    <li>행사 당일 광안리 주변은 심각한 교통 체증이 발생하므로 <strong>반드시 대중교통(지하철)을 이용</strong>하시기 바랍니다.</li>
+                    <li>바닷바람이 찰 수 있으니 두꺼운 겉옷이나 담요를 챙기세요.</li>
+                    <li>좋은 자리를 선점하려면 행사 시작 시간보다 일찍 도착하는 것이 좋습니다.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="glass-panel border-t-0 border-t border-gray-800 mt-auto py-8">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">Busan Fireworks Festival 2026</h2>
+            <div class="flex justify-center space-x-4 mb-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-DEFAULT transition">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-DEFAULT transition">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-DEFAULT transition">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                본 웹페이지는 2026년 행사 정보를 바탕으로 구성된 안내 페이지입니다. <br class="hidden sm:block">
+                정확한 세부 일정 및 안내는 부산문화관광축제조직위원회 공식 홈페이지를 참고하세요.
+            </p>
+            <p class="text-gray-600 text-xs mt-4">
+                &copy; 2026 Busan Fireworks Festival Info. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 모든 버튼 스타일 초기화
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active', 'border-brand-DEFAULT', 'text-brand-DEFAULT');
+                        b.classList.add('border-transparent', 'text-gray-400');
+                    });
+
+                    // 클릭된 버튼 스타일 적용
+                    btn.classList.add('active', 'border-brand-DEFAULT', 'text-brand-DEFAULT');
+                    btn.classList.remove('border-transparent', 'text-gray-400');
+
+                    // 모든 콘텐츠 숨기기
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    // 대상 콘텐츠 표시
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
